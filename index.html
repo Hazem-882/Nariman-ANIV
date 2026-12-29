@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1026" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="For Nariman 🤍" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="A magical, romantic New Year gift dedicated to Nariman." />
+  <title>Happy New Year, Nariman 🤍</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked-intro">
+  <!-- Ambient Starfield & Fireworks Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Petals & Glowing Hearts Layer -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Glow Line -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Soft Radial Auroras & 3D Floating Orbs -->
+  <div class="aurora aurora-pink" aria-hidden="true"></div>
+  <div class="aurora aurora-lavender" aria-hidden="true"></div>
+  <div class="aurora aurora-gold" aria-hidden="true"></div>
+  <div class="depth-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-ring"></span>
+  </div>
+
+  <!-- Secret Easter Egg Toast -->
+  <div class="secret-toast" id="secret-toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Controls (shown after opening the surprise) -->
+  <header class="floating-topbar" id="floating-topbar" aria-label="Gift navigation">
+    <button type="button" class="brand-chip" id="brand-chip" aria-label="Nariman — tap for a secret note">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span id="brand-name">Nariman</span>
+    </button>
+
+    <nav class="chapter-nav" aria-label="Chapters">
+      <a href="#gallery" class="nav-pill" title="Photo Gallery">Photos</a>
+      <a href="#lilies" class="nav-pill" title="Lily Garden">Lilies</a>
+      <a href="#teddy" class="nav-pill" title="Teddy Bear">Teddy</a>
+      <a href="#spicy" class="nav-pill" title="Spicy Corner">Spicy</a>
+      <a href="#letters" class="nav-pill" title="Love Letters">Letters</a>
+      <a href="#finale" class="nav-pill" title="Final Surprise">Wish</a>
+    </nav>
+
+    <button
+      type="button"
+      class="music-btn"
+      id="music-toggle"
+      aria-pressed="false"
+      aria-label="Play background music"
+      title="Play or pause background music"
+    >
+      <span class="music-bars" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+      <span class="music-label" id="music-label">Music</span>
+    </button>
+  </header>
+
+  <!-- =========================================================
+       1. WELCOME SCREEN
+       ========================================================= -->
+  <section id="welcome" class="welcome-screen" aria-labelledby="welcome-heading">
+    <div class="welcome-lilies" aria-hidden="true">
+      <div class="welcome-lily wl-left" id="welcome-lily-left"></div>
+      <div class="welcome-lily wl-right" id="welcome-lily-right"></div>
+    </div>
+
+    <div class="welcome-card">
+      <p class="eyebrow shimmer-text" id="welcome-eyebrow">A little midnight gift, just for you</p>
+      <div class="year-badge" aria-label="New Year 2027">
+        <span class="sparkle-star">✦</span>
+        <span id="welcome-year">2027</span>
+        <span class="sparkle-star">✦</span>
+      </div>
+      <h1 id="welcome-heading" class="welcome-title">Happy New Year, Nariman 🤍</h1>
+      <p id="welcome-subtitle" class="welcome-subtitle">
+        I built a small universe of lilies, memories, giggles, and spicy jokes to start your year with a smile.
+      </p>
+
+      <div class="countdown-pill" id="countdown-pill" aria-live="polite"></div>
+
+      <button type="button" id="open-surprise-btn" class="glow-cta">
+        <span class="cta-glow" aria-hidden="true"></span>
+        <span class="cta-text">Open Your Surprise</span>
+        <span class="cta-icon" aria-hidden="true">✦</span>
+      </button>
+
+      <p class="welcome-hint">Tap to open with music · Earned It — The Weeknd ✦</p>
+    </div>
+
+    <div class="scroll-cue" id="scroll-cue" aria-hidden="true">
+      <span>Scroll gently</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- MAIN EXPERIENCE -->
+  <main id="experience" class="experience" tabindex="-1">
+    <!-- =========================================================
+         2. PHOTO MEMORY GALLERY
+         ========================================================= -->
+    <section id="gallery" class="section reveal" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="gallery-eyebrow">Chapter 01 · Captured Moments</p>
+          <h2 id="gallery-heading" class="section-title">Photo Memory Gallery</h2>
+          <p id="gallery-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <button type="button" class="soft-btn" id="add-photo-btn">
+            <span>＋ Add Photo</span>
+          </button>
+          <button type="button" class="ghost-btn" id="reset-gallery-btn" title="Restore original captions and photos">
+            Reset Gallery
+          </button>
+          <input
+            type="file"
+            id="photo-file-input"
+            accept="image/*"
+            multiple
+            hidden
+            aria-label="Upload photos for the gallery"
+          />
+        </div>
+
+        <div id="polaroid-grid" class="polaroid-grid" role="list">
+          <!-- Polaroids rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. LILY GARDEN
+         ========================================================= -->
+    <section id="lilies" class="section reveal" aria-labelledby="lilies-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="lilies-eyebrow">Chapter 02 · Just For You</p>
+          <h2 id="lilies-heading" class="section-title">The Lily Garden</h2>
+          <p id="lilies-subtitle" class="section-subtitle"></p>
+          <div class="garden-progress" aria-live="polite">
+            <span id="lily-count">0</span> / <span id="lily-total">6</span> lilies bloomed
+            <button type="button" class="mini-link-btn" id="bloom-all-btn">Bloom all</button>
+          </div>
+        </div>
+
+        <div class="garden-stage">
+          <div class="garden-moon-glow" aria-hidden="true"></div>
+          <div id="lily-grid" class="lily-grid">
+            <!-- Interactive SVG lilies rendered by app.js -->
+          </div>
+          <div class="garden-message-panel glass-card" id="lily-message-panel" aria-live="polite">
+            <div class="lily-msg-badge" id="lily-msg-label">Tap any lily to begin</div>
+            <p class="lily-msg-text" id="lily-msg-text">
+              Each bud is holding a soft New Year wish written just for you. 🤍
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. TEDDY BEAR SURPRISE
+         ========================================================= -->
+    <section id="teddy" class="section reveal" aria-labelledby="teddy-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="teddy-eyebrow">Chapter 03 · Virtual Comfort</p>
+          <h2 id="teddy-heading" class="section-title">Teddy Bear Surprise</h2>
+          <p id="teddy-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div class="teddy-stage glass-card">
+          <div class="teddy-hearts-burst" id="teddy-hearts-burst" aria-hidden="true"></div>
+
+          <button
+            type="button"
+            class="teddy-button"
+            id="teddy-btn"
+            aria-label="Click the teddy bear to receive a virtual hug"
+          >
+            <!-- Cute Animated Teddy Bear Holding a Heart -->
+            <svg class="teddy-svg" viewBox="0 0 260 270" role="img" aria-label="Cute teddy bear holding a glowing heart">
+              <defs>
+                <radialGradient id="furGrad" cx="42%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#f6dcc3" />
+                  <stop offset="65%" stop-color="#d8a87e" />
+                  <stop offset="100%" stop-color="#b47f57" />
+                </radialGradient>
+                <radialGradient id="snoutGrad" cx="50%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#fff4ea" />
+                  <stop offset="100%" stop-color="#ecd0b6" />
+                </radialGradient>
+                <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffd1e5" />
+                  <stop offset="50%" stop-color="#f472a8" />
+                  <stop offset="100%" stop-color="#cbb7f5" />
+                </linearGradient>
+                <filter id="softHeartGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Shadow -->
+              <ellipse cx="130" cy="246" rx="72" ry="12" fill="rgba(10, 12, 28, 0.45)" />
+
+              <!-- Feet -->
+              <ellipse cx="92" cy="228" rx="28" ry="20" fill="url(#furGrad)" />
+              <ellipse cx="92" cy="229" rx="15" ry="11" fill="#f2d6be" />
+              <ellipse cx="168" cy="228" rx="28" ry="20" fill="url(#furGrad)" />
+              <ellipse cx="168" cy="229" rx="15" ry="11" fill="#f2d6be" />
+
+              <!-- Body -->
+              <ellipse cx="130" cy="184" rx="58" ry="54" fill="url(#furGrad)" />
+              <ellipse cx="130" cy="188" rx="34" ry="32" fill="#f6e2cf" opacity="0.85" />
+
+              <!-- Ears -->
+              <g class="teddy-ears">
+                <circle cx="80" cy="64" r="24" fill="url(#furGrad)" />
+                <circle cx="80" cy="64" r="13" fill="#f3b8cb" opacity="0.85" />
+                <circle cx="180" cy="64" r="24" fill="url(#furGrad)" />
+                <circle cx="180" cy="64" r="13" fill="#f3b8cb" opacity="0.85" />
+              </g>
+
+              <!-- Head -->
+              <ellipse cx="130" cy="106" rx="58" ry="50" fill="url(#furGrad)" />
+
+              <!-- Cute Ribbon Bow on Head -->
+              <g transform="translate(158 63) rotate(18)">
+                <path d="M0 0 C-14 -12 -22 2 -8 10 Z" fill="#f7c1d9" />
+                <path d="M0 0 C14 -12 22 2 8 10 Z" fill="#cbb7f5" />
+                <circle cx="0" cy="3" r="4.5" fill="#e8cfa0" />
+              </g>
+
+              <!-- Blush -->
+              <ellipse class="teddy-blush" cx="95" cy="116" rx="12" ry="7" fill="#f58eb3" opacity="0.45" />
+              <ellipse class="teddy-blush" cx="165" cy="116" rx="12" ry="7" fill="#f58eb3" opacity="0.45" />
+
+              <!-- Eyes -->
+              <g class="teddy-eyes">
+                <circle cx="107" cy="100" r="6.5" fill="#2b1e2e" />
+                <circle cx="105" cy="97.8" r="2.2" fill="#fff" />
+                <circle cx="153" cy="100" r="6.5" fill="#2b1e2e" />
+                <circle cx="151" cy="97.8" r="2.2" fill="#fff" />
+              </g>
+              <g class="teddy-eyes-happy" opacity="0">
+                <path d="M99 102 Q107 92 115 102" fill="none" stroke="#2b1e2e" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M145 102 Q153 92 161 102" fill="none" stroke="#2b1e2e" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Snout -->
+              <ellipse cx="130" cy="119" rx="22" ry="16" fill="url(#snoutGrad)" />
+              <path d="M124 114 Q130 110 136 114 Q130 122 124 114 Z" fill="#462f3b" />
+              <path d="M130 119 L130 125 M130 125 Q123 130 119 125 M130 125 Q137 130 141 125" fill="none" stroke="#462f3b" stroke-width="2.4" stroke-linecap="round" />
+
+              <!-- Arms (hug animated via CSS) -->
+              <g class="teddy-arm-left">
+                <ellipse cx="78" cy="176" rx="21" ry="30" transform="rotate(-24 78 176)" fill="url(#furGrad)" />
+              </g>
+              <g class="teddy-arm-right">
+                <ellipse cx="182" cy="176" rx="21" ry="30" transform="rotate(24 182 176)" fill="url(#furGrad)" />
+              </g>
+
+              <!-- Glowing Heart Held in Center -->
+              <g class="teddy-heart" filter="url(#softHeartGlow)">
+                <path
+                  d="M130 212 C130 212 94 188 94 166 C94 152 106 144 118 148 C124 150 128 155 130 160 C132 155 136 150 142 148 C154 144 166 152 166 166 C166 188 130 212 130 212 Z"
+                  fill="url(#heartGrad)"
+                />
+                <path
+                  d="M111 160 C114 155 120 154 123 158"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  opacity="0.7"
+                />
+              </g>
+            </svg>
+          </button>
+
+          <div class="teddy-copy">
+            <button type="button" class="glow-btn-soft" id="hug-btn">
+              <span id="teddy-btn-text">Give Me a Hug 🤍</span>
+            </button>
+            <p class="hug-counter" id="hug-counter" aria-live="polite">Hugs collected: <strong>0</strong></p>
+            <div class="teddy-message-box" id="teddy-message-box" aria-live="polite">
+              Tap the bear to open your virtual hug.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SPICY FOOD CORNER
+         ========================================================= -->
+    <section id="spicy" class="section reveal" aria-labelledby="spicy-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="spicy-eyebrow">Chapter 04 · Important Warning</p>
+          <h2 id="spicy-heading" class="section-title">The Spicy Food Corner 😂</h2>
+          <p id="spicy-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div class="spicy-card glass-card" id="spicy-card" data-level="2">
+          <div class="spicy-top">
+            <div class="spicy-emoji" id="spicy-emoji" aria-hidden="true">🌶️</div>
+            <div>
+              <span class="spicy-badge" id="spicy-badge">😏 Getting Real</span>
+              <h3 class="spicy-level-title" id="spicy-level-title">Medium Heat</h3>
+              <p class="spicy-heat-label" id="spicy-heat-label">50% Fire · Proper Mood</p>
+            </div>
+          </div>
+
+          <!-- Meter Slider -->
+          <div class="spice-meter-wrap">
+            <label for="spice-slider" class="sr-only">Spice level meter from Sweet to Super Spicy</label>
+            <div class="spice-labels" aria-hidden="true">
+              <span>Sweet</span>
+              <span>Medium</span>
+              <span>Super Spicy 🌶️🔥</span>
+            </div>
+            <input
+              type="range"
+              id="spice-slider"
+              class="spice-slider"
+              min="0"
+              max="4"
+              step="1"
+              value="2"
+              aria-valuemin="0"
+              aria-valuemax="4"
+              aria-valuenow="2"
+            />
+            <div class="spice-chips" role="group" aria-label="Choose spice level">
+              <button type="button" class="spice-chip" data-spice="0">Sweet</button>
+              <button type="button" class="spice-chip" data-spice="1">Mild</button>
+              <button type="button" class="spice-chip active" data-spice="2">Medium</button>
+              <button type="button" class="spice-chip" data-spice="3">Hot</button>
+              <button type="button" class="spice-chip" data-spice="4">Super Spicy 🌶️🔥</button>
+            </div>
+          </div>
+
+          <!-- Message Reveal -->
+          <div class="spicy-message-box" aria-live="polite">
+            <p class="spicy-message" id="spicy-message"></p>
+            <p class="spicy-sidenote" id="spicy-sidenote"></p>
+          </div>
+
+          <div class="spicy-actions">
+            <button type="button" class="soft-btn" id="extra-spice-btn">Add More Shatta 🌶️</button>
+            <button type="button" class="ghost-btn" id="water-btn">Emergency Water 🥛</button>
+          </div>
+          <p class="spicy-toast" id="spicy-toast" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECRET LOVE LETTERS
+         ========================================================= -->
+    <section id="letters" class="section reveal" aria-labelledby="letters-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="letters-eyebrow">Chapter 05 · Sealed With A Wish</p>
+          <h2 id="letters-heading" class="section-title">Secret Love Letters</h2>
+          <p id="letters-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div id="envelopes-grid" class="envelopes-grid">
+          <!-- Clickable Envelopes rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. FINAL SURPRISE
+         ========================================================= -->
+    <section id="finale" class="section finale-section reveal" aria-labelledby="finale-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="finale-eyebrow">Chapter 06 · One Last Wish</p>
+          <h2 id="finale-heading" class="section-title">Your Final Surprise</h2>
+        </div>
+
+        <div class="finale-card" id="finale-card">
+          <div class="finale-lilies" aria-hidden="true">
+            <div class="finale-lily fl-1" id="finale-lily-1"></div>
+            <div class="finale-lily fl-2" id="finale-lily-2"></div>
+          </div>
+
+          <div class="finale-prompt" id="finale-prompt">
+            <p class="finale-teaser">
+              Take a deep breath, make a little wish for the new year, and tap below.
+            </p>
+            <button type="button" class="glow-cta" id="reveal-finale-btn">
+              <span class="cta-glow" aria-hidden="true"></span>
+              <span class="cta-text" id="reveal-finale-text">Reveal Your New Year Wish ✨</span>
+            </button>
+          </div>
+
+          <div class="finale-reveal" id="finale-reveal" hidden aria-live="polite">
+            <div class="finale-sparkle-row" aria-hidden="true">✦ 🤍 ✦</div>
+            <blockquote class="finale-quote" id="finale-message"></blockquote>
+            <p class="finale-subnote" id="finale-subnote"></p>
+            <p class="finale-signature" id="finale-signature"></p>
+            <div class="finale-actions">
+              <button type="button" class="soft-btn" id="more-fireworks-btn">Launch More Fireworks 🎆</button>
+              <a href="#welcome" class="ghost-btn">Replay From The Top ↑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with love, lilies &amp; a little too much spice for <strong id="footer-name">Nariman</strong> 🤍</p>
+  </footer>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-shell">
+      <button type="button" class="modal-close" id="lightbox-close" aria-label="Close full-screen photo">×</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+      <figure class="lightbox-figure">
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <figcaption class="lightbox-meta">
+          <span class="lightbox-date" id="lightbox-date"></span>
+          <p class="lightbox-caption" id="lightbox-caption"></p>
+          <span class="lightbox-index" id="lightbox-index"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+    </div>
+  </div>
+
+  <!-- Love Letter Reader Modal -->
+  <div class="modal-backdrop" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title" hidden>
+    <div class="letter-paper">
+      <button type="button" class="modal-close modal-close-dark" id="letter-close" aria-label="Close love letter">×</button>
+      <div class="letter-seal-top" id="letter-modal-seal" aria-hidden="true">🤍</div>
+      <p class="letter-modal-tag" id="letter-modal-tag"></p>
+      <h3 class="letter-modal-title" id="letter-modal-title"></h3>
+      <div class="letter-divider" aria-hidden="true">✦</div>
+      <p class="letter-greeting" id="letter-modal-greeting"></p>
+      <p class="letter-body" id="letter-modal-body"></p>
+      <div class="letter-signoff">
+        <span id="letter-modal-closing"></span>
+        <strong id="letter-modal-signature"></strong>
+      </div>
+      <div class="letter-modal-actions">
+        <button type="button" class="letter-nav-btn" id="letter-prev-btn">← Previous</button>
+        <button type="button" class="letter-nav-btn letter-nav-primary" id="letter-next-btn">Next Letter →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
